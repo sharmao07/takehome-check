@@ -1,0 +1,32 @@
+{
+  "name": "takehome-check",
+  "version": "0.1.0",
+  "description": "A recruiter sent you a repo. Check it before you run it.",
+  "type": "module",
+  "bin": {
+    "takehome-check": "./bin/takehome-check.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "sharmao07",
+  "keywords": [
+    "security",
+    "take-home",
+    "interview",
+    "malware",
+    "npm",
+    "vscode",
+    "contagious-interview"
+  ],
+  "license": "MIT"
+}
