@@ -4,7 +4,7 @@
   "description": "A recruiter sent you a repo. Check it before you run it.",
   "type": "module",
   "bin": {
-    "takehome-check": "./bin/takehome-check.js"
+    "takehome-check": "bin/takehome-check.js"
   },
   "files": [
     "bin",
