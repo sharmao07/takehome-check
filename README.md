@@ -3,6 +3,7 @@
 **A recruiter sent you a repo. Check it before you run it.**
 
 [![CI](https://github.com/sharmao07/takehome-check/actions/workflows/ci.yml/badge.svg)](https://github.com/sharmao07/takehome-check/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/takehome-check.svg)](https://www.npmjs.com/package/takehome-check)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Node >= 18](https://img.shields.io/badge/Node-%3E%3D18-339933.svg)](https://nodejs.org)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](./package.json)
