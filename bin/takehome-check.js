@@ -58,7 +58,7 @@ function main() {
     if (arg === "--json") {
       asJson = true;
     } else if (arg === "--help" || arg === "-h") {
-      console.log("takehome-check v0.1.0 — Check a take-home repo before you run it.");
+      console.log("takehome-check v0.1.1 — Check a take-home repo before you run it.");
       console.log("Usage: takehome-check [folder] [--json]");
       console.log("Exit codes: 0 OK | 1 CHECK | 2 STOP | 3 unreadable folder");
       return;

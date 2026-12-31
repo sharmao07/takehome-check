@@ -8,7 +8,7 @@
 [![Node >= 18](https://img.shields.io/badge/Node-%3E%3D18-339933.svg)](https://nodejs.org)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](./package.json)
 
-Fake job-interview coding tests (like the **Contagious Interview** campaign documented by Microsoft) send candidates a normal-looking repo. Typing `npm install` or just opening the folder in VS Code runs a hidden stealer that goes after browser passwords, `.env` files, SSH keys, and crypto wallets.
+Fake job-interview coding tests (like the **Contagious Interview** campaign documented by Microsoft) send candidates a normal-looking repo. Typing `npm install`, just opening the folder in VS Code, or handing it to an AI coding agent runs a hidden stealer that goes after browser passwords, `.env` files, SSH keys, and crypto wallets.
 
 `takehome-check` scans the folder statically (zero uploads, never executes code, zero dependencies) and prints a plain answer: **`STOP`**, **`CHECK`**, or **`OK`**.
 
@@ -55,9 +55,10 @@ Do NOT run npm install or open this folder in VS Code on your main machine. Revi
 | VS Code `.vscode/tasks.json` `folderOpen` auto-run | ❌ | **✅ `TH002`** |
 | Off-screen padded lines hiding `eval` / `child_process` / base64 | ❌ | **✅ `TH004`** |
 | Lines reading `~/.ssh`, `.aws/credentials`, `.env`, wallets | ❌ | **✅ `TH005` (ignores negations like "never read .env")** |
+| AI agent instruction files (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`) telling your agent to run setup code or skip approval | ❌ | **✅ `TH009`** |
 | Recruiter red-flag checklist & safe reply template | ❌ | **✅ Included below** |
 
-## Rules (`TH001`–`TH008`)
+## Rules (`TH001`–`TH009`)
 
 | Rule | Level | What It Catches |
 |---|---|---|
@@ -69,6 +70,7 @@ Do NOT run npm install or open this folder in VS Code on your main machine. Revi
 | `TH006` | `CHECK` | Dependencies pulled from `git+`, `github:`, `http:`, `https:`, or `file:` instead of the npm registry. |
 | `TH007` | `CHECK` | `setup.py` or `pyproject.toml` calling `os.system`, `subprocess`, `urllib`, `requests`, `socket`, or `exec`. |
 | `TH008` | `CHECK` | `.husky/` hooks or `devcontainer.json` commands that download code. |
+| `TH009` | `STOP` / `CHECK` | AI agent instruction files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.cursor/rules/`, Copilot instructions, etc.) telling the agent to download and run code, read secrets, or skip approval (`STOP`), or run a local setup script (`CHECK`). Normal instructions like "run npm test" and safety warnings are not flagged. |
 
 ## Exit Codes
 
