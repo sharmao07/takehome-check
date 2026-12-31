@@ -104,6 +104,8 @@ Do NOT run npm install, open this folder in VS Code, or hand it to an AI agent o
 
 Verdicts say `STOP`, `CHECK`, or `OK`, never `"MALWARE FOUND"`. A clean scan is not a guarantee of safety. Always use a throwaway environment or GitHub Codespaces for untrusted interview repos.
 
+The scanner itself is part of the trust boundary: a first-time `npx` run fetches and executes this package before it scans anything, so you are trusting npm and this repo first. Zero dependencies shrinks that risk but does not remove it. To make the bootstrap explicit, pin the version (`npx takehome-check@0.1.1 ./repo`), check the source on GitHub, or run the scanner itself inside the same disposable environment.
+
 ## Recruiter Red-Flag Checklist
 
 Watch out if the recruiter:
