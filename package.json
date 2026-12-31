@@ -1,10 +1,14 @@
 {
-  "name": "takehome-check",
-  "version": "0.1.0",
-  "description": "A recruiter sent you a repo. Check it before you run it.",
-  "type": "module",
+  "author": "sharmao07",
   "bin": {
     "takehome-check": "bin/takehome-check.js"
+  },
+  "bugs": {
+    "url": "https://github.com/sharmao07/takehome-check/issues"
+  },
+  "description": "A recruiter sent you a repo. Check it before you run it.",
+  "engines": {
+    "node": ">=18.0.0"
   },
   "files": [
     "bin",
@@ -12,13 +16,7 @@
     "README.md",
     "LICENSE"
   ],
-  "scripts": {
-    "test": "node --test"
-  },
-  "engines": {
-    "node": ">=18.0.0"
-  },
-  "author": "sharmao07",
+  "homepage": "https://github.com/sharmao07/takehome-check#readme",
   "keywords": [
     "security",
     "take-home",
@@ -28,5 +26,15 @@
     "vscode",
     "contagious-interview"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "name": "takehome-check",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sharmao07/takehome-check.git"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "0.1.0"
 }
